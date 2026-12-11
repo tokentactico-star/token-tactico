@@ -29,7 +29,7 @@ document.getElementById("b").onclick=async()=>{
  try{
   e.textContent="Comprobando la contraseña…";
   const k=await clave(document.getElementById("c").value);
-  try{ await descifrar(k,"prueba.bin"); }catch(x){ e.textContent="Contraseña incorrecta."; return; }
+  try{ await descifrar(k,"prueba.bin"); }catch(x){ e.textContent=(x.name==="OperationError")?"Contraseña incorrecta.":("Error: "+x.message+". Vuelve a intentarlo."); return; }
   const trozos=[];
   for(let i=0;i<PARTES.length;i++){ e.textContent="Bajando "+(i+1)+" de "+PARTES.length+"…"; trozos.push(await descifrar(k,PARTES[i])); }
   const blob=new Blob(trozos,{type:"application/vnd.android.package-archive"});

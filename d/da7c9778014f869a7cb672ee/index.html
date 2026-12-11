@@ -20,7 +20,7 @@ async function clave(txt){
  return crypto.subtle.deriveKey({name:"PBKDF2",salt:hex(SAL),iterations:ITER,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
 }
 async function descifrar(k,url){
- const r=await fetch(url+"?v="+V,{cache:"no-store"}); if(!r.ok) throw new Error("no se pudo bajar ("+r.status+")");
+ const r=await fetch((url==="prueba.bin"?url:"https://raw.githubusercontent.com/tokentactico-star/token-tactico/trozos/d/da7c9778014f869a7cb672ee/"+url)+"?v="+V,{cache:"no-store"}); if(!r.ok) throw new Error("no se pudo bajar ("+r.status+")");
  const d=new Uint8Array(await r.arrayBuffer());
  return new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:d.slice(0,12)},k,d.slice(12)));
 }

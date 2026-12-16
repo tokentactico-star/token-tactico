@@ -13,7 +13,7 @@ button{font-size:20px;padding:16px 28px;border:0;border-radius:10px;background:#
 <input id="c" type="password" placeholder="Contraseña" autocomplete="off"><br>
 <button id="b">Descargar</button><div id="e"></div><div id="ver" style="margin-top:28px;font-size:13px;opacity:.6"></div>
 <script>
-const SAL="b97a72d8ba0c5d418b5f07c99e72dabb", ITER=600000, PARTES=["p0.bin","p1.bin","p2.bin","p3.bin","p4.bin","p5.bin","p6.bin","p7.bin","p8.bin","p9.bin","p10.bin","p11.bin","p12.bin"], NOMBRE="LairLord_0.78-prueba.apk", V="0.78";
+const SAL="d0daec47be26d4d575ae19bd4805ed47", ITER=600000, PARTES=["p0.bin","p1.bin","p2.bin","p3.bin","p4.bin","p5.bin","p6.bin","p7.bin","p8.bin","p9.bin","p10.bin","p11.bin","p12.bin"], NOMBRE="LairLord_0.79-prueba.apk", V="0.79";
 const hex=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));
 async function clave(txt){
  const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(txt),"PBKDF2",false,["deriveKey"]);
